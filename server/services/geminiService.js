@@ -8,7 +8,12 @@ dotenv.config({ path: '../.env' });
 
 // Use AI Studio API key (works for gen-lang-client projects)
 // This key was created via: gcloud services api-keys create --api-target=service=generativelanguage.googleapis.com
-const API_KEY = process.env.GEMINI_API_KEY || 'AIzaSyCHd91xYFoNu775KHI9fr9EPvvtL6VoA-A';
+const API_KEY = process.env.GEMINI_API_KEY;
+
+if (!API_KEY) {
+  console.warn('WARNING: GEMINI_API_KEY environment variable is not set.');
+}
+
 const MODEL_NAME = 'gemini-2.5-flash';
 
 let genai;
